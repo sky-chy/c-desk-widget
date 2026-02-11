@@ -312,14 +312,17 @@
                         <div class="flex items-center gap-3 flex-wrap">
                             <el-input-number
                                 v-model="yunyiRefreshIntervalSec"
-                                :min="10"
-                                :max="3600"
+                                :min="MIN_YUNYI_REFRESH_SEC"
+                                :max="MAX_YUNYI_REFRESH_SEC"
                                 :step="5"
                                 controls-position="right"
                                 :disabled="!form.enabled || !form.metrics.yunyi"
                                 class="w-32"
                             />
                             <span class="text-xs text-slate-500">秒</span>
+                        </div>
+                        <div class="mt-1 text-xs text-slate-500">
+                            严禁设置过短刷新频率，建议 ≥ 60 秒（应用强制最小 30 秒）
                         </div>
                     </el-form-item>
 
@@ -403,6 +406,9 @@ import type {
 } from "../DesktopWidget/types";
 import { formatDollars } from "../DesktopWidget/utils/formatters";
 
+const MIN_YUNYI_REFRESH_SEC = 30;
+const MAX_YUNYI_REFRESH_SEC = 3600;
+
 const saving = ref(false);
 const adaptersLoading = ref(false);
 const testingYunyi = ref(false);
@@ -484,14 +490,21 @@ const yunyiHasAnyKey = computed(() => yunyiKeyCount.value >= 1);
 const yunyiRefreshIntervalSec = computed<number>({
     get() {
         const ms = Number(form.yunyi_refresh_interval_ms);
-        if (!Number.isFinite(ms) || ms <= 0) return 30;
-        return Math.max(1, Math.round(ms / 1000));
+        if (!Number.isFinite(ms) || ms <= 0) return MIN_YUNYI_REFRESH_SEC;
+        const sec = Math.round(ms / 1000);
+        return Math.min(
+            MAX_YUNYI_REFRESH_SEC,
+            Math.max(MIN_YUNYI_REFRESH_SEC, sec),
+        );
     },
     set(value) {
         const sec = Number(value);
         const normalized = Number.isFinite(sec)
-            ? Math.max(1, Math.round(sec))
-            : 30;
+            ? Math.min(
+                  MAX_YUNYI_REFRESH_SEC,
+                  Math.max(MIN_YUNYI_REFRESH_SEC, Math.round(sec)),
+              )
+            : MIN_YUNYI_REFRESH_SEC;
         form.yunyi_refresh_interval_ms = normalized * 1000;
     },
 });

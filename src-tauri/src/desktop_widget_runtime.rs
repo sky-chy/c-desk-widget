@@ -961,7 +961,8 @@ async fn run_yunyi_poll_task(app: tauri::AppHandle) {
 
 #[cfg(windows)]
 fn sanitize_yunyi_refresh_interval_ms(value: u64) -> u64 {
-    value.clamp(10_000, 3_600_000)
+    // 云驿接口属于外部服务：严禁设置过短刷新频率，避免对服务端造成压力甚至引发异常/宕机风险
+    value.clamp(30_000, 3_600_000)
 }
 
 #[cfg(windows)]
