@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "desktop-widget",
+  "description": "桌面小组件窗口能力配置",
+  "windows": ["desktop-widget"],
+  "permissions": ["core:default"]
+}

@@ -1,18 +1,16 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+# 前端构建产物
+dist/
+node_modules/
 
-# Other files and folders
-.settings/
+# 日志与临时文件
+*.log
+.DS_Store
 
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
+# Rust / Tauri
+target/
+src-tauri/target/
+src-tauri/gen/
 
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
+# 编辑器
+.vscode/
+.idea/
